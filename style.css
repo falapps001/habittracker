@@ -324,12 +324,13 @@ textarea{width:100%;height:200px;background:var(--surface-2);border:1px solid va
   .hnav:hover{background:var(--surface);color:var(--fg)}
   .hnav.on{background:var(--surface-2);color:var(--fg)}
   .hnav.on svg{color:var(--accent)}
-  #setBtn{display:none}
-  .side-sync{margin-top:auto;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-  .sync-status{display:flex;flex-direction:column;min-width:0;font-size:12px;line-height:1.3;color:var(--muted)}
+  /* Sync + Settings: two icon buttons in the top-right corner */
+  .side-sync{position:fixed;top:20px;right:74px;z-index:6}
+  #setBtn{position:fixed;top:20px;right:32px;z-index:6}
+  .sync-status{display:none}
   .sync-status b{color:var(--fg);font-size:13px;font-weight:600}
   .sync-status span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  main{width:100%;max-width:1120px;margin:0 auto;padding:28px 32px 48px!important;gap:16px}
+  main{width:100%;max-width:1120px;margin:0 auto;padding:72px 32px 48px!important;gap:16px}
   .days{gap:8px}
   .list{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
   .habit{min-height:46px}
