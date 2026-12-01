@@ -24,8 +24,15 @@
 <div class="app">
   <header class="top gut">
     <div class="brand"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Habit Log</div>
-    <nav class="hnav-wrap" aria-label="Sections"><button class="tab hnav" data-act="tab" data-v="today">Today</button><button class="tab hnav" data-act="tab" data-v="stats">Stats</button></nav>
-    <button class="sync-btn" id="syncBtn" data-act="sync" aria-label="Sync now"></button>
+    <nav class="hnav-wrap" aria-label="Sections">
+      <button class="tab hnav" data-act="tab" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>Today</button>
+      <button class="tab hnav" data-act="tab" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Stats</button>
+      <button class="tab hnav" data-act="tab" data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h4M13 17h7"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="10.5" cy="17" r="2.3"/></svg>Settings</button>
+    </nav>
+    <div class="side-sync">
+      <button class="sync-btn" id="syncBtn" data-act="sync" aria-label="Sync now"></button>
+      <span class="sync-status" id="syncStatus"></span>
+    </div>
     <button class="sync-btn" id="setBtn" data-act="tab" data-v="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h4M13 17h7"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="10.5" cy="17" r="2.3"/></svg></button>
   </header>
   <main class="gut" id="view"></main>

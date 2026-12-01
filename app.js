@@ -187,6 +187,10 @@ function renderHeader(){
   b.title=!configured?'Sync is not set up':!S.sync.uid?'Sign in to sync':ui.syncing?'Syncing…':ui.syncErr||`Synced ${ago(S.sync.lastSync)}`;
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===ui.tab));
   $('#setBtn').classList.toggle('active',ui.tab==='settings');
+  const st=$('#syncStatus');
+  if(st)st.innerHTML=!configured?'<b>Sync off</b><span>Saved on this device</span>'
+    :!S.sync.uid?'<b>Not signed in</b><span>Sign in under Settings</span>'
+    :`<b>${ui.syncing?'Syncing…':'Sync'}</b><span>${ui.syncErr?'Last sync failed':S.sync.lastSync?'Synced '+ago(S.sync.lastSync):'Not synced yet'}</span>`;
 }
 function render(){
   renderHeader();
@@ -704,6 +708,7 @@ async function boot(){
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   addEventListener('online',()=>{render();doSync(true)});
   addEventListener('offline',()=>render());
+  setInterval(renderHeader,60000);
   if(!configured)return;
   try{
     const u=await currentUser();
